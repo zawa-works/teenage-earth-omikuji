@@ -5,12 +5,14 @@ const spinLengthMultiplier = 2;
 const revealDuration = 930;
 const zoomInAt = 0.70;
 const zoomOutBy = 0.18;
+const publicAppUrl = "https://zawa-works.github.io/teenage-earth-omikuji/";
 const app = document.querySelector("#app");
 const globeScene = document.querySelector(".globe-scene");
 const globeBody = document.querySelector(".globe-body");
 const draw = document.querySelector("#draw");
 const buttonText = document.querySelector("#buttonText");
 const mapLink = document.querySelector("#mapLink");
+const shareLink = document.querySelector("#shareLink");
 const result = document.querySelector("#result");
 const place = document.querySelector("#place");
 const roman = document.querySelector("#roman");
@@ -57,6 +59,15 @@ function showResult(destination, time) {
   mapLink.href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
   mapLink.setAttribute("aria-label", `Google Mapsで${destination.name}（${destination.region}）を見る（新しいタブ）`);
   mapLink.hidden = false;
+  const postText = [
+    `地球を回したら、${destination.name}（${destination.region}）が当たった🌍`,
+    "あなたはどの地名を引く？",
+    "",
+    publicAppUrl,
+    "#思春期地名おみくじ",
+  ].join("\n");
+  shareLink.href = `https://x.com/intent/tweet?text=${encodeURIComponent(postText)}`;
+  shareLink.hidden = false;
   app.dataset.phase = "result";
   const spokenName = region.hidden ? destination.name : `${destination.region}の${destination.name}`;
   announcement.textContent = `今回の行き先は${spokenName}です。`;
@@ -191,6 +202,7 @@ draw.addEventListener("click", () => {
   app.dataset.phase = "spinning";
   result.hidden = true;
   mapLink.hidden = true;
+  shareLink.hidden = true;
   marker.hidden = true;
   buttonText.textContent = "地球を回しています…";
   draw.setAttribute("aria-disabled", "true");

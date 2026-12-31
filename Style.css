@@ -198,7 +198,7 @@ button {
   button:not([aria-disabled="true"]):hover { background: #fae0ad; }
 }
 button:not([aria-disabled="true"]):active { background: #cfa768; }
-button:focus-visible, .map-link:focus-visible, .footer a:focus-visible { outline: 2px solid var(--paper); outline-offset: 5px; }
+button:focus-visible, .action-link:focus-visible, .footer a:focus-visible { outline: 2px solid var(--paper); outline-offset: 5px; }
 button[aria-disabled="true"] {
   background: #262722;
   color: #edca8f;
@@ -206,7 +206,7 @@ button[aria-disabled="true"] {
   box-shadow: none;
   cursor: default;
 }
-.map-link {
+.action-link {
   display: flex;
   width: min(100%, 365px);
   min-height: 52px;
@@ -224,8 +224,8 @@ button[aria-disabled="true"] {
   text-decoration: none;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
-.map-link svg { color: var(--gold); }
-.map-link:hover { border-color: var(--gold); background: #1a2940; }
+.action-link svg { color: var(--gold); }
+.action-link:hover { border-color: var(--gold); background: #1a2940; }
 
 .observatory {
   grid-area: view;
