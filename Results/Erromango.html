@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja" data-result-id="Erromango">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d17">
+  <base href="../">
+  <title>『エロマンガ島』（バヌアツ）｜思春期地名おみくじ</title>
+  <link rel="canonical" href="https://zawa-works.github.io/teenage-earth-omikuji/Results/Erromango.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="『エロマンガ島』（バヌアツ）｜思春期地名おみくじ">
+  <meta property="og:description" content="地球を回したら、『エロマンガ島』（バヌアツ）が当たった🌍">
+  <meta property="og:url" content="https://zawa-works.github.io/teenage-earth-omikuji/Results/Erromango.html">
+  <meta property="og:image" content="https://zawa-works.github.io/teenage-earth-omikuji/Results/Erromango.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zawa-works.github.io/teenage-earth-omikuji/Results/Erromango.jpg">
+  <meta name="twitter:image:alt" content="エロマンガ島（バヌアツ）のおみくじ結果と地球儀">
+  <link rel="icon" href="Assets/Compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="Style.css">
+  <script src="Assets/Texture.js" defer></script>
+  <script src="Places.js" defer></script>
+  <script src="Globe.js" defer></script>
+  <script src="App.js" defer></script>
+</head>
+<body>
+  <canvas id="stars" class="stars" aria-hidden="true"></canvas>
+  <div class="shell" id="app" data-phase="loading">
+    <header class="topbar">
+      <div class="brand">
+        <img src="Assets/Compass.svg" width="33" height="33" alt="">
+        <span>思春期地名おみくじ</span>
+      </div>
+      <span class="pool">世界 <strong id="placeCount">20</strong> 地点</span>
+    </header>
+    <main class="layout" aria-label="思春期地名おみくじ">
+      <div class="message">
+        <div id="intro">
+          <div class="accent" aria-hidden="true"><span></span></div>
+          <h1>思春期<br>地名おみくじ</h1>
+          <p class="intro-copy">地球を回して、世界の地名をひとつ引こう。</p>
+        </div>
+        <div id="result" hidden>
+          <p class="result-caption"><span class="accent" aria-hidden="true"><span></span></span>今回の行き先</p>
+          <h2 id="place" class="place"></h2>
+          <p class="place-meta"><span id="roman" lang="en"></span><span id="region"></span></p>
+        </div>
+      </div>
+      <figure class="observatory" aria-label="3Dの地球儀">
+        <div class="globe-scene" aria-hidden="true">
+          <svg class="orbits" viewBox="0 0 640 640" fill="none">
+            <defs>
+              <linearGradient id="ring" x1="95" y1="55" x2="560" y2="590" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#829ec4" stop-opacity=".53"/>
+                <stop offset=".55" stop-color="#829ec4" stop-opacity=".21"/>
+                <stop offset="1" stop-color="#829ec4" stop-opacity=".33"/>
+              </linearGradient>
+            </defs>
+            <circle cx="320" cy="320" r="295" stroke="url(#ring)"/>
+            <circle cx="320" cy="320" r="282" stroke="url(#ring)" stroke-opacity=".48" stroke-dasharray="1 6"/>
+            <path d="M320 14v23M320 603v23M14 320h23M603 320h23M108 108l13 13m398 398 13 13m0-424-13 13M121 519l-13 13" stroke="#8fabc8" stroke-opacity=".49"/>
+            <path d="M77 160a295 295 0 0 1 148-119m308 485a295 295 0 0 1-132 78" stroke="#dbb577" stroke-opacity=".55"/>
+            <circle cx="77" cy="160" r="2.4" fill="#dbb577"/>
+            <circle cx="533" cy="526" r="2.4" fill="#dbb577"/>
+          </svg>
+          <div class="globe-window">
+            <div class="globe-body">
+              <div class="globe-light"></div>
+              <canvas id="earth" class="planet"></canvas>
+              <div id="marker" class="marker" hidden><div class="marker-ring"></div><div class="marker-dot"></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="readout" aria-hidden="true">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none">
+            <circle cx="9" cy="9" r="5.5"/><path d="M9 0v5m0 8v5M0 9h5m8 0h5"/>
+          </svg>
+          <span id="latitude">22.00° N</span>
+          <span class="readout-divider"></span>
+          <span id="longitude">100.00° E</span>
+        </figcaption>
+      </figure>
+      <div class="actions">
+        <button id="draw" type="button" aria-disabled="true">
+          <span id="buttonText">読み込み中…</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none">
+            <path d="M19.4 9a8 8 0 1 0 .3 5.1M19.8 4.3v5.3h-5.3" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 8.6v6.8m-3.4-3.4h6.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a id="mapLink" class="action-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          <span>地図で見る</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none">
+            <path d="M11.5 3.5h5v5m-.5-4.5-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 11v4.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a id="shareLink" class="action-link" target="_blank" rel="noopener noreferrer" hidden>Xで投稿する</a>
+        <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
+        <noscript><p>おみくじを引くにはJavaScriptを有効にしてください。</p></noscript>
+      </div>
+    </main>
+    <footer class="footer">
+      <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noopener noreferrer">地球画像 <span>NASA / Blue Marble</span></a>
+    </footer>
+  </div>
+</body>
+</html>

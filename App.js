@@ -60,10 +60,10 @@ function showResult(destination, time) {
   mapLink.setAttribute("aria-label", `Google Mapsで${destination.name}（${destination.region}）を見る（新しいタブ）`);
   mapLink.hidden = false;
   const postText = [
-    `地球を回したら、${destination.name}（${destination.region}）が当たった🌍`,
+    `地球を回したら、『${destination.name}』（${destination.region}）が当たった🌍`,
     "あなたはどの地名を引く？",
     "",
-    publicAppUrl,
+    new URL(`Results/${destination.id}.html`, publicAppUrl).href,
     "#思春期地名おみくじ",
   ].join("\n");
   shareLink.href = `https://x.com/intent/tweet?text=${encodeURIComponent(postText)}`;
@@ -72,7 +72,7 @@ function showResult(destination, time) {
   const spokenName = region.hidden ? destination.name : `${destination.region}の${destination.name}`;
   announcement.textContent = `今回の行き先は${spokenName}です。`;
   activate("もう一度引く");
-  if (!reducedMotion.matches) {
+  if (time !== undefined && !reducedMotion.matches) {
     animation = { start: time, kind: "reveal" };
     setTitleTravel();
     paintReveal(0);
@@ -268,10 +268,19 @@ window.addEventListener("resize", paintStars);
 
 createGlobe(document.querySelector("#earth")).then((render) => {
   renderGlobe = render;
+  const sharedIndex = places.findIndex((entry) => entry.id === document.documentElement.dataset.resultId);
+  if (sharedIndex >= 0) {
+    previousIndex = sharedIndex;
+    position = places[sharedIndex];
+    zoom = 1;
+    globeScene.style.setProperty("--zoom", String(zoom));
+    showResult(position);
+  } else {
+    app.dataset.phase = "ready";
+    activate("おみくじを引く");
+  }
   renderGlobe(position);
   readCoordinates();
-  app.dataset.phase = "ready";
-  activate("おみくじを引く");
   new ResizeObserver(() => {
     if (animation?.kind === "reveal") setTitleTravel();
     redrawPending = true;
