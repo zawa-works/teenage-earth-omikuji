@@ -65,6 +65,7 @@ function showResult(destination, time) {
     "",
     new URL(`Results/${destination.id}.html`, publicAppUrl).href,
     "#思春期地名おみくじ",
+    "制作：@zawa_works",
   ].join("\n");
   shareLink.href = `https://x.com/intent/tweet?text=${encodeURIComponent(postText)}`;
   shareLink.hidden = false;
